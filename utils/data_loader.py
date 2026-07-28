@@ -15,6 +15,17 @@ def load_data():
     return df
 
 
+def get_filter_options():
+    df = load_data()
+    return {
+        "regions": sorted(df["Region"].unique().tolist()),
+        "categories": sorted(df["Category"].unique().tolist()),
+        "segments": sorted(df["Segment"].unique().tolist()),
+        "min_date": df["Order Date"].min(),
+        "max_date": df["Order Date"].max(),
+    }
+
+
 def clean_data(df):
     df = df.copy()
     df["Order Date"] = pd.to_datetime(df["Order Date"])
